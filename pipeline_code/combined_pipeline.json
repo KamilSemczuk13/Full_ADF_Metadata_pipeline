@@ -1,0 +1,49 @@
+{
+    "name": "combined_pipeline",
+    "properties": {
+        "activities": [
+            {
+                "name": "PipelineManager",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "pipelinemanager",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "GetSpecyfiedFiles",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "PipelineManager",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "GetSpecyficFiles",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            }
+        ],
+        "annotations": [],
+        "lastPublishTime": "2025-11-30T12:44:04Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}
